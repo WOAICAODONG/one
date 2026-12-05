@@ -167,6 +167,40 @@
     font-family:"Songti SC","STSong",Georgia,serif;
   }
   #letter .sign small{display:block; color:#4a4a4a; font-size:11px; letter-spacing:.5px; margin-top:4px}
+  /* 编程语言 */
+  .langs{display:grid; grid-template-columns:repeat(auto-fill,minmax(266px,1fr)); gap:8px}
+  .lcard{
+    border:1px solid var(--line); border-radius:8px; padding:10px 11px;
+    transition:border-color .16s, background .16s;
+  }
+  .lcard:hover{border-color:rgba(255,255,255,.16); background:rgba(255,255,255,.022)}
+  .lh{display:flex; align-items:center; gap:8px}
+  .lcard .ico{
+    width:24px; height:24px; border-radius:6px; flex:0 0 auto; display:grid; place-items:center;
+    background:rgba(255,255,255,.055); color:var(--c1);
+    font-size:10px; font-weight:700; letter-spacing:-.3px;
+  }
+  .lcard .ln{font-size:13px; color:#dedede; letter-spacing:.3px}
+  .lcard p{font-size:11px; color:#565656; margin-top:6px; line-height:1.6}
+  .ll{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .ll a{
+    font-size:11px; color:#808080; text-decoration:none; padding:2px 7px;
+    border:1px solid var(--line); border-radius:4px;
+    transition:color .14s, border-color .14s;
+  }
+  .ll a:hover{color:#fff; border-color:rgba(255,255,255,.28)}
+  /* 彩蛋链接 */
+  .egg{
+    display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;
+    margin-top:26px; padding-top:18px; border-top:1px dashed rgba(255,255,255,.07);
+    font-size:12px; color:#4c4c4c;
+  }
+  .egg a{
+    color:#8d8d8d; text-decoration:none; padding-bottom:1px;
+    border-bottom:1px solid rgba(255,255,255,.16);
+    transition:color .15s, border-color .15s;
+  }
+  .egg a:hover{color:#fff; border-bottom-color:rgba(255,255,255,.55)}
   /* 小游戏 */
   .arcade{padding:30px 0 4px}
   .arcade .lead{font-size:12.5px; color:#5a5a5a; margin:-1px 0 14px; line-height:1.8}
@@ -230,7 +264,7 @@
   <div class="empty" id="empty">没找到。换个词试试，或者不加分类。</div>
 
   <section class="arcade" id="arcade">
-    <div class="gt"><i>13</i><h2>小游戏</h2><em>2</em><span class="line"></span></div>
+    <div class="gt"><i>14</i><h2>小游戏</h2><em>2</em><span class="line"></span></div>
     <div class="lead">两个小人，一个叫喻守维，一个叫何锦天。没有引擎，canvas 手画的，滑到这儿才开始跑。</div>
     <div class="games">
 
@@ -441,6 +475,111 @@ var DATA = [
   ]}
 ];
 
+/* ===== 编程语言 ===== */
+var LANG = [
+  ["HTML","H5","#e08f6b","你认真的吗，这东西就相当于在一群太阳里的一个苹果",[
+    ["文档","developer.mozilla.org/zh-CN/docs/Web/HTML"],["规范","html.spec.whatwg.org"],
+    ["教程","developer.mozilla.org/zh-CN/docs/Learn/HTML"],["问答","stackoverflow.com/questions/tagged/html"]]],
+  ["Python","Py","#5fd6b0","入门最省心。脚本、爬虫、AI 都是它",[
+    ["官网","python.org"],["文档","docs.python.org/zh-cn/3/"],
+    ["教程","docs.python.org/zh-cn/3/tutorial/"],["问答","stackoverflow.com/questions/tagged/python"]]],
+  ["C++","C++","#8f9cff","难。但绕过它，就绕不过底层",[
+    ["官网","isocpp.org"],["参考","zh.cppreference.com"],
+    ["教程","learncpp.com"],["问答","stackoverflow.com/questions/tagged/c++"]]],
+  ["C","C","#7fbfe0","先把指针搞明白，后面都好说",[
+    ["参考","zh.cppreference.com/w/c"],["教程","runoob.com/cprogramming/c-tutorial.html"],
+    ["标准","open-std.org/jtc1/sc22/wg14/"],["问答","stackoverflow.com/questions/tagged/c"]]],
+  ["Java","Jv","#e0a267","写业务最稳的那批公司还在用",[
+    ["官网","dev.java"],["文档","docs.oracle.com/en/java/"],
+    ["教程","dev.java/learn/"],["问答","stackoverflow.com/questions/tagged/java"]]],
+  ["JavaScript","JS","#e8d06a","网页跑不了它，真跑不了",[
+    ["文档","developer.mozilla.org/zh-CN/docs/Web/JavaScript"],["教程","zh.javascript.info"],
+    ["规范","tc39.es/ecma262/"],["问答","stackoverflow.com/questions/tagged/javascript"]]],
+  ["TypeScript","TS","#63c9e8","大项目里给 JS 加个类型，少半夜改错",[
+    ["官网","typescriptlang.org"],["文档","typescriptlang.org/docs/"],
+    ["手册","typescriptlang.org/docs/handbook/intro.html"],["问答","stackoverflow.com/questions/tagged/typescript"]]],
+  ["Go","Go","#5fd6e0","语法小，看两天就能写服务",[
+    ["官网","go.dev"],["文档","go.dev/doc/"],
+    ["教程","go.dev/tour/"],["问答","stackoverflow.com/questions/tagged/go"]]],
+  ["Rust","Rs","#d97a68","编译器爱骂人，骂完代码就对了",[
+    ["官网","rust-lang.org"],["文档","doc.rust-lang.org/book/"],
+    ["练习","github.com/rust-lang/rustlings"],["问答","stackoverflow.com/questions/tagged/rust"]]],
+  ["C#","C#","#b08ce0","Windows 和 Unity 那边绕不开",[
+    ["官网","learn.microsoft.com/dotnet/csharp"],["教程","learn.microsoft.com/zh-cn/dotnet/csharp/tour-of-csharp/"],
+    ["文档","learn.microsoft.com/zh-cn/dotnet/api/"],["问答","stackoverflow.com/questions/tagged/c%23"]]],
+  ["PHP","PHP","#9aa5ff","老网站一大堆，接手时才想起来学",[
+    ["官网","php.net"],["文档","php.net/manual/zh/"],
+    ["教程","phptherightway.com"],["问答","stackoverflow.com/questions/tagged/php"]]],
+  ["Swift","Sw","#e08f9c","只写 iOS 的话，就它了",[
+    ["官网","swift.org"],["文档","swift.org/documentation/"],
+    ["教程","docs.swift.org/swift-book/"],["问答","stackoverflow.com/questions/tagged/swift"]]],
+  ["Kotlin","Kt","#c294e0","安卓现在基本都用它",[
+    ["官网","kotlinlang.org"],["文档","kotlinlang.org/docs/home.html"],
+    ["教程","kotlinlang.org/docs/kotlin-tour-welcome.html"],["问答","stackoverflow.com/questions/tagged/kotlin"]]],
+  ["Lua","Lua","#71c9a0","改游戏配置、写小脚本时用",[
+    ["官网","lua.org"],["文档","lua.org/manual/5.4/"],
+    ["教程","lua.org/pil/"],["问答","stackoverflow.com/questions/tagged/lua"]]]
+];
+
+function buildLangs(){
+  var sec = document.createElement("section");
+  sec.className = "group";
+  sec.id = "g-lang";
+
+  var head = document.createElement("div");
+  head.className = "gt";
+  var no = document.createElement("i"); no.textContent = "13";
+  var h2 = document.createElement("h2"); h2.textContent = "编程语言";
+  var em = document.createElement("em"); em.textContent = LANG.length;
+  var ln = document.createElement("span"); ln.className = "line";
+  head.appendChild(no); head.appendChild(h2); head.appendChild(em); head.appendChild(ln);
+
+  var grid = document.createElement("div");
+  grid.className = "langs";
+
+  for (var i = 0; i < LANG.length; i++){
+    var L = LANG[i];
+    var d = document.createElement("div");
+    d.className = "lcard";
+    d.style.setProperty("--c1", L[2]);
+    d.dataset.k = (L[0] + " " + L[1] + " " + L[3] + " 语言 编程 学习 教程 问答 文档").toLowerCase();
+
+    var lh = document.createElement("div");
+    lh.className = "lh";
+    var ic = document.createElement("span");
+    ic.className = "ico";
+    ic.textContent = L[1];
+    if (L[1].length > 2) ic.style.fontSize = "9px";
+    var nm = document.createElement("span");
+    nm.className = "ln";
+    nm.textContent = L[0];
+    lh.appendChild(ic); lh.appendChild(nm);
+
+    var p = document.createElement("p");
+    p.textContent = L[3];
+
+    var ll = document.createElement("div");
+    ll.className = "ll";
+    for (var j = 0; j < L[4].length; j++){
+      var a = document.createElement("a");
+      a.href = "https://" + L[4][j][1];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = L[4][j][0];
+      ll.appendChild(a);
+    }
+
+    d.appendChild(lh); d.appendChild(p); d.appendChild(ll);
+    grid.appendChild(d);
+    total++;
+  }
+
+  sec.appendChild(head);
+  sec.appendChild(grid);
+  app.appendChild(sec);
+  sections.push({el: sec, cards: Array.prototype.slice.call(grid.children)});
+}
+
 /* ===== 渲染 ===== */
 var app = document.getElementById("app");
 var chips = document.getElementById("chips");
@@ -517,7 +656,12 @@ var total = 0;
   });
 
   app.appendChild(frag);
+  buildLangs();
   chips.appendChild(chipFrag);
+  var langChip = document.createElement("a");
+  langChip.href = "#g-lang";
+  langChip.textContent = "编程语言";
+  chips.appendChild(langChip);
   var gameChip = document.createElement("a");
   gameChip.href = "#arcade";
   gameChip.textContent = "小游戏";
